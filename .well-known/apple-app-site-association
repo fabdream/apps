@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["A7HJ8CS9VK.art.fabdream.vol"],
+        "components": [
+          { "/": "/alpsky/defi", "comment": "Défi d'un ami (Alpsky)" },
+          { "/": "/alpsky/defi/*", "comment": "Défi d'un ami (Alpsky)" }
+        ]
+      }
+    ]
+  }
+}
