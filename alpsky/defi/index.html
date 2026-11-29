@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpsky · Défi</title>
+<meta name="robots" content="noindex">
+<style>
+:root{--fond:#0b0d12;--texte:#e9edf3;--doux:#9aa4b2;--bleu:#00a1ff}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif}
+main{max-width:520px;margin:0 auto;padding:56px 20px 80px;text-align:center}
+h1{font-size:30px;margin:0 0 8px}.doux{color:var(--doux);font-size:15px}
+.bouton{display:block;margin:14px auto;max-width:320px;padding:14px 20px;border-radius:999px;font-weight:700;text-decoration:none}
+.plein{background:var(--bleu);color:#fff}.creux{border:1px solid #2a3442;color:var(--texte)}
+</style></head><body><main>
+<!-- (29/11) Le lien d'un défi d'ami : il ouvre Alpsky (alpsky://defi?…, mêmes paramètres) ; sans le jeu, l'App Store. -->
+<h1 id="t">Un ami te défie dans Alpsky</h1>
+<p class="doux" id="d">Retrouve, en volant, l'endroit d'où il a pris sa photo.</p>
+<a class="bouton plein" id="ouvrir" href="#">Ouvrir le défi dans Alpsky</a>
+<a class="bouton creux" id="store" href="https://apps.apple.com/app/id6833839605">Télécharger Alpsky sur l'App Store</a>
+<p class="doux" id="n">Une fois le jeu installé, reviens sur ce lien.</p>
+<script>
+(function(){
+  var app = "alpsky://defi" + location.search;
+  document.getElementById("ouvrir").href = app;
+  var L = (navigator.language || "fr").slice(0,2), T = {
+    de:["Ein Freund fordert dich in Alpsky heraus","Finde im Flug den Ort, an dem er sein Foto aufgenommen hat.","Herausforderung in Alpsky öffnen","Alpsky im App Store laden","Wenn das Spiel installiert ist, öffne diesen Link erneut."],
+    it:["Un amico ti sfida in Alpsky","Trova in volo il punto da cui ha scattato la sua foto.","Apri la sfida in Alpsky","Scarica Alpsky dall'App Store","Una volta installato il gioco, riapri questo link."],
+    en:["A friend challenges you in Alpsky","Fly to the exact spot where they took their photo.","Open the challenge in Alpsky","Get Alpsky on the App Store","Once the game is installed, come back to this link."]}[L];
+  if (T) ["t","d","ouvrir","store","n"].forEach(function(id,i){ document.getElementById(id).textContent = T[i]; });
+  if (/iPhone|iPad|iPod/.test(navigator.userAgent)) { location.href = app; }
+})();
+</script>
+</main></body></html>
