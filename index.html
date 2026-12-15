@@ -98,69 +98,71 @@ h2{font-size:clamp(24px,3.4vw,32px);letter-spacing:-.02em;margin:0;font-weight:7
 .ecrans::-webkit-scrollbar{display:none}
 .ecrans img{flex:0 0 auto;width:min(46%,230px);height:auto;border-radius:20px;scroll-snap-align:start;box-shadow:0 18px 40px rgba(0,0,0,.45);display:block}
 @media (max-width:860px){.vedette{grid-template-columns:minmax(0,1fr);padding:24px;gap:26px}.ecrans img{width:min(62%,230px)}}
+header .choix{margin-left:auto;display:flex;gap:4px}
+header .choix button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:99px;padding:6px 10px;cursor:pointer;background:transparent;color:var(--discret)}
+header .choix button[aria-pressed=true]{background:var(--texte);color:var(--fond)}
 footer{margin-top:56px;border-top:1px solid var(--trait)}
 footer .page{padding-top:24px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;color:var(--discret);font-size:14px}
 @media (max-width:480px){.titre{padding:48px 0 28px}.grille{grid-template-columns:1fr}.entete{flex-direction:column;gap:4px}}
 @media (prefers-reduced-motion:reduce){.app,.visuel img{transition:none}.app:hover{transform:none}.app:hover .visuel img{transform:none}}
 </style></head><body>
 <div class="page">
- <header><img src="images/fabdream.png" alt="" width="36" height="36"><div class="marque">Fabdream <span>Apps</span></div></header>
+ <header><img src="images/fabdream.png" alt="" width="36" height="36"><div class="marque">Fabdream <span>Apps</span></div><nav class="choix" aria-label="Langue"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="it">IT</button><button data-l="de">DE</button></nav></header>
 
  <div class="titre">
-  <p class="surtitre">Bibliothèque</p>
+  <p class="surtitre" data-t="surtitre">Bibliothèque</p>
   <h1>Fabdream Apps</h1>
-  <p class="intro">Les apps iPhone de Fabdream, faites à Genève. Pour chacune&nbsp;: sa page, sa politique de confidentialité et l'aide.</p>
-  <p class="langues"><span lang="en">Fabdream's iPhone apps.</span> · <span lang="de">Die iPhone-Apps von Fabdream.</span> · <span lang="it">Le app per iPhone di Fabdream.</span></p>
- </div>
+  <p class="intro" data-t="intro">Les apps iPhone de Fabdream, faites à Genève. Pour chacune&nbsp;: sa page, sa politique de confidentialité et l'aide.</p>
+  </div>
 
  <!-- Ajouter une catégorie : un lien ici + une <section class="categorie" id="..."> plus bas, même structure. -->
  <nav class="categories" aria-label="Catégories">
-  <a href="#famille" aria-current="true">Famille <span class="nb">1</span></a>
-  <a href="#jeux-video">Jeux vidéo <span class="nb">1</span></a>
+  <a href="#famille" aria-current="true"><span data-t="n-famille">Famille</span> <span class="nb">1</span></a>
+  <a href="#jeux-video"><span data-t="n-jeux">Jeux vidéo</span> <span class="nb">1</span></a>
  </nav>
 
  <main>
   <section class="categorie" id="famille" aria-labelledby="t-famille">
-   <div class="entete"><h2 id="t-famille">Famille</h2><p>Des apps pour les parents</p></div>
+   <div class="entete"><h2 id="t-famille" data-t="t-famille">Famille</h2><p data-t="s-famille">Des apps pour les parents</p></div>
    <article class="vedette">
     <div>
-     <p class="dispo">Disponible sur l'App Store</p>
-     <div class="tete"><img src="images/odo.png" alt="" width="72" height="72"><h3>Odo<small>Le dico des petits mots</small></h3></div>
-     <p class="accroche">«&nbsp;Pipopotame&nbsp;» pour hippopotame, «&nbsp;cocolat&nbsp;» pour chocolat… Les mots qu'un enfant invente ne durent qu'un temps. Odo les garde, avec sa voix et le souvenir du moment.</p>
-     <ul>
+     <p class="dispo" data-t="dispo">Disponible sur l'App Store</p>
+     <div class="tete"><img src="images/odo.png" alt="" width="72" height="72"><h3>Odo<small data-t="odo-sous">Le dico des petits mots</small></h3></div>
+     <p class="accroche" data-t="accroche">«&nbsp;Pipopotame&nbsp;» pour hippopotame, «&nbsp;cocolat&nbsp;» pour chocolat… Les mots qu'un enfant invente ne durent qu'un temps. Odo les garde, avec sa voix et le souvenir du moment.</p>
+     <ul data-t="liste">
       <li><b>Noter un mot en quelques secondes</b>&nbsp;: ce qu'il veut dire, la date et l'âge de l'enfant.</li>
       <li><b>Sa voix, pour toujours</b>&nbsp;: au micro, ou reprise du son d'une vidéo.</li>
       <li><b>Un carnet pour toute la famille</b>, partagé par iCloud.</li>
       <li><b>Des souvenirs qui reviennent</b>&nbsp;: «&nbsp;Il y a un an…&nbsp;», un widget, le jour anniversaire.</li>
       <li><b>Le dico à imprimer</b>, en PDF au format A5, à son prénom.</li>
      </ul>
-     <p class="prix">Gratuit. Partage en famille par achat unique, sans abonnement. Pas de compte, pas de publicité&nbsp;: les mots restent sur votre iPhone et dans votre iCloud.</p>
-     <div class="liens"><a class="bouton" href="https://apps.apple.com/app/odo-le-dico-des-petits-mots/id6841362619">Télécharger dans l'App Store</a><a href="odo/">Découvrir</a><a href="odo/confidentialite/">Confidentialité</a><a href="odo/aide/">Aide</a></div>
+     <p class="prix" data-t="prix">Gratuit. Partage en famille par achat unique, sans abonnement. Pas de compte, pas de publicité&nbsp;: les mots restent sur votre iPhone et dans votre iCloud.</p>
+     <div class="liens"><a class="bouton" href="https://apps.apple.com/app/odo-le-dico-des-petits-mots/id6841362619" data-t="telecharger">Télécharger dans l'App Store</a><a data-o="odo/" href="odo/" data-t="decouvrir">Découvrir</a><a data-o="odo/confidentialite/" href="odo/confidentialite/" data-t="conf">Confidentialité</a><a data-o="odo/aide/" href="odo/aide/" data-t="aide">Aide</a></div>
     </div>
     <div class="ecrans" aria-label="Écrans d'Odo">
-     <img src="images/odo-1-carnet.jpg" alt="Le carnet d'Odo, avec les mots inventés de l'enfant" width="660" height="1434">
-     <img src="odo/images/visuels/fr-2.jpg" alt="Enregistrer la voix de l'enfant" width="660" height="1434" loading="lazy">
-     <img src="odo/images/visuels/fr-3.jpg" alt="Le carnet partagé en famille" width="660" height="1434" loading="lazy">
-     <img src="odo/images/visuels/fr-4.jpg" alt="Un souvenir qui revient" width="660" height="1434" loading="lazy">
-     <img src="odo/images/visuels/fr-5.jpg" alt="Le petit dessin de chaque mot" width="660" height="1434" loading="lazy">
-     <img src="odo/images/visuels/fr-6.jpg" alt="Le dico à imprimer" width="660" height="1434" loading="lazy">
+     <img data-e="1" src="images/odo-1-fr.jpg" alt="Le carnet d'Odo, avec les mots inventés de l'enfant" width="660" height="1434">
+     <img data-e="2" src="odo/images/visuels/fr-2.jpg" alt="Enregistrer la voix de l'enfant" width="660" height="1434" loading="lazy">
+     <img data-e="3" src="odo/images/visuels/fr-3.jpg" alt="Le carnet partagé en famille" width="660" height="1434" loading="lazy">
+     <img data-e="4" src="odo/images/visuels/fr-4.jpg" alt="Un souvenir qui revient" width="660" height="1434" loading="lazy">
+     <img data-e="5" src="odo/images/visuels/fr-5.jpg" alt="Le petit dessin de chaque mot" width="660" height="1434" loading="lazy">
+     <img data-e="6" src="odo/images/visuels/fr-6.jpg" alt="Le dico à imprimer" width="660" height="1434" loading="lazy">
     </div>
    </article>
   </section>
   <section class="categorie" id="jeux-video" aria-labelledby="t-jeux">
-   <div class="entete"><h2 id="t-jeux">Jeux vidéo</h2><p>Des jeux calmes, beaux, à jouer d'un doigt</p></div>
+   <div class="entete"><h2 id="t-jeux" data-t="t-jeux">Jeux vidéo</h2><p data-t="s-jeux">Des jeux calmes, beaux, à jouer d'un doigt</p></div>
    <div class="grille">
 
     <!-- Ajouter une app : copier un <article class="app">, et sa ligne dans construire.sh (APPS) si elle a ses pages. -->
     <article class="app">
      <div class="visuel">
       <img src="images/alpsky-couverture.jpg" alt="Le sommet de l'Eiger dans la lumière du soir, photo prise avec le mode photo d'Alpsky" width="800" height="1000" loading="lazy">
-      <span class="etat">Bientôt sur l'App Store</span>
-      <div class="nom"><img class="icone" src="images/alpsky.png" alt="" width="56" height="56"><h3>Alpsky<small>Vol libre en Suisse</small></h3></div>
+      <span class="etat" data-t="bientot">Bientôt sur l'App Store</span>
+      <div class="nom"><img class="icone" src="images/alpsky.png" alt="" width="56" height="56"><h3>Alpsky<small data-t="alpsky-sous">Vol libre en Suisse</small></h3></div>
      </div>
      <div class="corps">
-      <p>Vole libre au-dessus de la vraie Suisse et découvre chaque village, chaque sommet, chaque lac caché.</p>
-      <div class="liens"><a class="bouton" href="alpsky/">Découvrir</a><a href="alpsky/confidentialite/">Confidentialité</a><a href="alpsky/aide/">Aide</a></div>
+      <p>Vole libre au-dessu data-t="alpsky"> de la vraie Suisse et découvre chaque village, chaque sommet, chaque lac caché.</p>
+      <div class="liens"><a class="bouton" data-a="alpsky/" href="alpsky/" data-t="decouvrir">Découvrir</a><a href="alpsky/confidentialite/" data-t="conf">Confidentialité</a><a href="alpsky/aide/" data-t="aide">Aide</a></div>
      </div>
     </article>
 
@@ -184,4 +186,35 @@ footer .page{padding-top:24px;padding-bottom:40px;display:flex;flex-wrap:wrap;ga
  </main>
 </div>
 <footer><div class="page"><span>Fabdream · Genève</span><a href="mailto:work@fabdream.art">work@fabdream.art</a></div></footer>
+<script>
+const T={
+en:{surtitre:"Library",intro:"Fabdream's iPhone apps, made in Geneva. For each one: its page, its privacy policy and help.","n-famille":"Family","n-jeux":"Video games","t-famille":"Family","s-famille":"Apps for parents",
+ dispo:"Available on the App Store","odo-sous":"Toddler Talk Journal",accroche:"“Hippobottomus” for hippopotamus, “pasghetti” for spaghetti… The words a child invents only last a while. Odo keeps them, with their voice and the memory of the moment.",
+ liste:"<li><b>Save a word in seconds</b>: what it means, the date and the child's age.</li><li><b>Their voice, forever</b>: with the mic, or taken from the sound of a video.</li><li><b>One notebook for the whole family</b>, shared through iCloud.</li><li><b>Memories that come back</b>: “One year ago…”, a widget, the anniversary.</li><li><b>A printable dictionary</b>, as an A5 PDF with their name.</li>",
+ prix:"Free. Family sharing with a one-time purchase, no subscription. No account, no ads: the words stay on your iPhone and in your iCloud.",telecharger:"Download on the App Store",decouvrir:"Discover",conf:"Privacy",aide:"Help",
+ "t-jeux":"Video games","s-jeux":"Calm, beautiful games, played with one finger",bientot:"Coming soon to the App Store","alpsky-sous":"Free flight over Switzerland",alpsky:"Fly free over the real Switzerland and discover every village, every peak, every hidden lake."},
+it:{surtitre:"Biblioteca",intro:"Le app per iPhone di Fabdream, fatte a Ginevra. Per ognuna: la sua pagina, la privacy e l'aiuto.","n-famille":"Famiglia","n-jeux":"Videogiochi","t-famille":"Famiglia","s-famille":"App per i genitori",
+ dispo:"Disponibile sull'App Store","odo-sous":"Le paroline inventate",accroche:"«Pippopotamo» per ippopotamo, «pappetti» per spaghetti… Le parole che un bambino inventa durano poco. Odo le conserva, con la sua voce e il ricordo del momento.",
+ liste:"<li><b>Annotare una parola in pochi secondi</b>: cosa vuol dire, la data e l'età del bambino.</li><li><b>La sua voce, per sempre</b>: con il microfono, o dall'audio di un video.</li><li><b>Un quaderno per tutta la famiglia</b>, condiviso con iCloud.</li><li><b>Ricordi che tornano</b>: «Un anno fa…», un widget, l'anniversario.</li><li><b>Il dizionario da stampare</b>, in PDF formato A5, con il suo nome.</li>",
+ prix:"Gratis. Condivisione in famiglia con un acquisto unico, senza abbonamento. Nessun account, nessuna pubblicità: le parole restano sul tuo iPhone e nel tuo iCloud.",telecharger:"Scarica sull'App Store",decouvrir:"Scopri",conf:"Privacy",aide:"Aiuto",
+ "t-jeux":"Videogiochi","s-jeux":"Giochi calmi e belli, da giocare con un dito",bientot:"Presto sull'App Store","alpsky-sous":"Volo libero in Svizzera",alpsky:"Vola libero sopra la vera Svizzera e scopri ogni villaggio, ogni vetta, ogni lago nascosto."},
+de:{surtitre:"Bibliothek",intro:"Die iPhone-Apps von Fabdream, gemacht in Genf. Für jede: ihre Seite, der Datenschutz und die Hilfe.","n-famille":"Familie","n-jeux":"Videospiele","t-famille":"Familie","s-famille":"Apps für Eltern",
+ dispo:"Im App Store erhältlich","odo-sous":"Das Wörterbuch der ersten Wörter",accroche:"„Hippopotamuss“ statt Nilpferd, „Spaketti“ statt Spaghetti… Die Wörter, die ein Kind erfindet, bleiben nicht lange. Odo bewahrt sie auf, mit seiner Stimme und der Erinnerung an den Moment.",
+ liste:"<li><b>Ein Wort in Sekunden notieren</b>: was es bedeutet, das Datum und das Alter des Kindes.</li><li><b>Seine Stimme, für immer</b>: per Mikrofon oder aus dem Ton eines Videos.</li><li><b>Ein Heft für die ganze Familie</b>, über iCloud geteilt.</li><li><b>Erinnerungen, die zurückkommen</b>: „Vor einem Jahr…“, ein Widget, der Jahrestag.</li><li><b>Das Wörterbuch zum Ausdrucken</b>, als A5-PDF mit seinem Namen.</li>",
+ prix:"Gratis. Familienfreigabe per Einmalkauf, ohne Abo. Kein Konto, keine Werbung: Die Wörter bleiben auf deinem iPhone und in deiner iCloud. Die App ist auf Englisch, Französisch und Italienisch verfügbar.",telecharger:"Im App Store laden",decouvrir:"Entdecken",conf:"Datenschutz",aide:"Hilfe",
+ "t-jeux":"Videospiele","s-jeux":"Ruhige, schöne Spiele, mit einem Finger gespielt",bientot:"Bald im App Store","alpsky-sous":"Freier Flug über die Schweiz",alpsky:"Flieg frei über die echte Schweiz und entdecke jedes Dorf, jeden Gipfel, jeden versteckten See."}};
+const FR={};document.querySelectorAll('[data-t]').forEach(e=>FR[e.dataset.t]=e.innerHTML);T.fr=FR;
+function langue(l){
+ document.documentElement.lang=l;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v)e.innerHTML=v});
+ const o=l=='de'?'en':l; // Odo n'existe pas en allemand : visuels et page en anglais
+ document.querySelectorAll('[data-e]').forEach(e=>{const n=e.dataset.e;e.src=n=='1'?'images/odo-1-'+o+'.jpg':'odo/images/visuels/'+o+'-'+n+'.jpg'});
+ document.querySelectorAll('[data-o]').forEach(e=>e.href=e.dataset.o+(o=='fr'?'':'#'+o));
+ document.querySelectorAll('[data-a]').forEach(e=>e.href=e.dataset.a+(l=='fr'?'':'#'+l));
+ document.querySelectorAll('.choix button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+}
+document.querySelectorAll('.choix button').forEach(b=>b.onclick=()=>{langue(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)});
+const h=location.hash.slice(1),n=(navigator.language||'en').slice(0,2);
+langue(T[h]?h:(T[n]?n:'en'));
+</script>
 </body></html>

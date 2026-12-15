@@ -111,6 +111,6 @@ function langue(l){
 }
 document.querySelectorAll('.langues button').forEach(b=>b.onclick=()=>{langue(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)});
 const h=location.hash.slice(1),n=(navigator.language||'fr').slice(0,2);
-langue(T[h]?h:(T[n]?n:'fr'));
+langue(T[h]?h:(T[n]?n:'en'));
 </script>
 </body></html>
