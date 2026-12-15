@@ -29,7 +29,7 @@ a{color:var(--tomate);text-decoration:none}
 h1{font-size:clamp(38px,6.4vw,68px);line-height:1.03;letter-spacing:-1.2px;font-weight:900;color:#fff;margin:24px 0 18px;
  text-shadow:0 4px 22px rgba(160,75,0,.55),0 2px 6px rgba(140,65,0,.45);text-wrap:balance}
 .hero p{font-size:clamp(18px,2.2vw,22px);line-height:1.4;font-weight:700;color:#5A3300;margin:0 0 28px;max-width:560px;text-wrap:pretty}
-.store{display:inline-flex;flex-direction:column;background:#111;color:#fff;border-radius:16px;padding:12px 22px;line-height:1.15;
+.store{text-decoration:none;display:inline-flex;flex-direction:column;background:#111;color:#fff;border-radius:16px;padding:12px 22px;line-height:1.15;
  box-shadow:0 12px 30px rgba(90,40,0,.3)}
 .store small{font-size:12px;font-weight:700;opacity:.75}.store span{font-size:20px;font-weight:800}
 .besoin{font-size:14px!important;margin:14px 0 0!important;opacity:.8}
@@ -59,8 +59,8 @@ h1{font-size:clamp(38px,6.4vw,68px);line-height:1.03;letter-spacing:-1.2px;font-
   <div>
    <h1 data-t="titre">Ses premiers mots, gardés pour toujours</h1>
    <p data-t="accroche">«&nbsp;Pipopotame&nbsp;» pour hippopotame, «&nbsp;cocolat&nbsp;» pour chocolat… Bientôt, ces mots auront disparu. Odo garde le mot, sa voix et le souvenir du moment, et les partage avec toute la famille.</p>
-   <span class="store"><small data-t="bientot">Gratuit, bientôt sur</small><span data-t="appstore">l'App Store pour iPhone</span></span>
-   <p class="besoin" data-t="besoin">iPhone avec iOS 17 ou plus récent.</p>
+   <a class="store" href="https://apps.apple.com/app/id6841362619"><small data-t="bientot">Télécharger dans</small><span data-t="appstore">l'App Store</span></a>
+   <p class="besoin" data-t="besoin">Gratuit. iPhone avec iOS 17 ou plus récent.</p>
   </div>
   <img class="visuel" data-v="1-tel" src="images/visuels/fr-1-tel.jpg" alt="Le carnet d'Odo, avec les mots inventés de l'enfant" width="540" height="1074">
  </div>
@@ -94,11 +94,11 @@ h1{font-size:clamp(38px,6.4vw,68px);line-height:1.03;letter-spacing:-1.2px;font-
 <script>
 const T={
 en:{titre:"Their first words, kept forever",accroche:"“Hippobottomus” for hippopotamus, “pasghetti” for spaghetti… Soon these words will be gone. Odo keeps the word, the real voice and the memory of the moment, and shares them with the whole family.",
- bientot:"Free, coming soon to",appstore:"the App Store for iPhone",besoin:"iPhone with iOS 17 or later.","g-titre":"What Odo does","g-sous":"Swipe to see it all.",
+ bientot:"Download on",appstore:"the App Store",besoin:"Free. iPhone with iOS 17 or later.","g-titre":"What Odo does","g-sous":"Swipe to see it all.",
  "a-titre":"And also","a-liste":"<li>One notebook per child: switch by tapping their name.</li><li>Widgets and Siri: “New word in Odo”.</li><li>With a date of birth, Odo shows their age for each word.</li><li>The audio from a video in your library, if the word was filmed.</li>",
  "p-titre":"Your words stay with you","p-texte":"No account, no ads, no analytics. Words and voices are stored on your iPhone and in your iCloud. We have no access to them.","l-conf":"Privacy","l-aide":"Help and contact"},
 it:{titre:"Le sue prime parole, per sempre",accroche:"«Pippopotamo» per ippopotamo, «pappetti» per spaghetti… Presto queste parole spariranno. Odo conserva la parola, la sua voce e il ricordo del momento, e li condivide con tutta la famiglia.",
- bientot:"Gratis, presto su",appstore:"l'App Store per iPhone",besoin:"iPhone con iOS 17 o successivo.","g-titre":"Cosa fa Odo","g-sous":"Scorri per vedere tutto.",
+ bientot:"Scarica su",appstore:"l'App Store",besoin:"Gratis. iPhone con iOS 17 o successivo.","g-titre":"Cosa fa Odo","g-sous":"Scorri per vedere tutto.",
  "a-titre":"E inoltre","a-liste":"<li>Un quaderno per ogni bambino: si cambia toccando il suo nome.</li><li>Widget e Siri: «Nuova parola in Odo».</li><li>Con la data di nascita, Odo indica l'età a ogni parola.</li><li>L'audio di un video della tua libreria, se la parola è stata filmata.</li>",
  "p-titre":"Le tue parole restano tue","p-texte":"Nessun account, nessuna pubblicità, nessuna statistica. Parole e voci restano sul tuo iPhone e nel tuo iCloud. Noi non vi abbiamo accesso.","l-conf":"Privacy","l-aide":"Aiuto e contatti"}};
 const FR={};document.querySelectorAll('[data-t]').forEach(e=>FR[e.dataset.t]=e.innerHTML);T.fr=FR;
