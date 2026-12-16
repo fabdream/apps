@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alpsky · Sponsors : votre marque dans le ciel suisse</title>
+<meta name="description" content="Montgolfière, dirigeable ou avion à banderole : votre logo et vos couleurs dans le ciel d'Alpsky, le jeu iPhone de vol au-dessus de la vraie Suisse.">
+<link rel="icon" href="../images/icone.png">
+<!-- (16/12/2026) Page sponsors. Les aperçus sont de vraies captures du jeu : chaque objet a été rendu deux fois avec deux
+     couleurs repères (rouge et vert purs, puis inversées) ; images/<vue>-carte.png garde la zone 1 en rouge, la zone 2 en vert
+     et l'éclairage en bleu, la page repeint ces zones aux couleurs choisies. images/vues.json : panneau du logo, coins de la
+     banderole. Fabrication : outils de Pixel, captures -sponsors-marqueurs dans vol-suisse.
+     PRIX : validés par Fabio le 16/12/2026. Lancement 29 / 49 / 99 CHF ; ensuite selon les vues (6 CHF les 1 000, plancher = lancement),
+     calculés par serveur/functions/sponsors-regles.js (LANCEMENT, PRIX_MILLE_VUES) : changer les deux ensemble.
+     Places libres et prix du mois : fonction placesSponsors (si elle ne répond pas, la page garde les prix de lancement et le
+     nombre total d'emplacements). -->
+<style>
+:root{--fond:#0a0d13;--fond2:#0f1a2a;--texte:#eef2f7;--doux:#9fb0c3;--bleu:#00a1ff;--carte:#121a26;--trait:#1d2734}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--texte);font:17px/1.6 -apple-system,BlinkMacSystemFont,"SF Pro Rounded","SF Pro Text",system-ui,sans-serif}
+a{color:var(--bleu);text-decoration:none}
+.haut{max-width:1080px;margin:0 auto;padding:22px 20px;display:flex;align-items:center;gap:12px}
+.haut a.app{display:flex;align-items:center;gap:12px;color:var(--texte)}
+.haut img{width:40px;height:40px;border-radius:10px}.haut b{font-size:20px;letter-spacing:.3px}
+.langues{margin-left:auto;display:flex;gap:4px}
+.langues button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:99px;padding:6px 10px;cursor:pointer;background:transparent;color:var(--doux)}
+.langues button[aria-pressed=true]{background:var(--texte);color:var(--fond)}
+section{max-width:1080px;margin:0 auto;padding:0 20px}
+.hero{padding:30px 20px 70px;display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(36px,6vw,60px);line-height:1.05;margin:0 0 18px;font-weight:800}
+.hero p{color:var(--doux);font-size:19px;margin:0 0 28px}
+.bouton{display:inline-flex;align-items:center;gap:10px;background:var(--texte);color:#000;padding:14px 22px;border-radius:14px;font-weight:700;border:0;font:inherit;font-weight:700;cursor:pointer}
+.bouton.bleu{background:var(--bleu);color:#fff}
+canvas{display:block;width:100%;height:auto}
+.vue{border-radius:28px;overflow:hidden;border:6px solid #1c2533;box-shadow:0 30px 80px rgba(0,0,0,.6);background:#1c2533}
+.hero .vue{max-width:400px;justify-self:center;width:100%}
+h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 10px;font-weight:800}
+.intro{color:var(--doux);margin:0 0 28px;max-width:640px}
+.supports{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:80px}
+.support{background:var(--carte);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.support canvas{aspect-ratio:4/5}
+.support div{padding:18px 18px 22px;display:flex;flex-direction:column;gap:6px;flex:1}
+.support h3{margin:0;font-size:20px}.support p{margin:0;color:var(--doux);font-size:15px;line-height:1.5}
+.prix{margin-top:auto!important;padding-top:10px;color:var(--texte)!important;font-size:15px}.prix b{font-size:26px}
+.atelier{display:grid;grid-template-columns:.95fr 1.05fr;gap:28px;align-items:start;padding-bottom:80px}
+.apercus{display:grid;gap:14px;position:sticky;top:16px}
+.apercus .duo{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.apercus .vue{border-width:4px;border-radius:22px;box-shadow:none}
+.reglages{background:var(--carte);border-radius:22px;padding:22px}
+.reglages h3{margin:22px 0 10px;font-size:15px;color:var(--doux);font-weight:600;text-transform:uppercase;letter-spacing:.06em}
+.reglages h3:first-child{margin-top:0}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.choix button{font:inherit;font-size:15px;font-weight:600;border:1px solid var(--trait);border-radius:12px;padding:9px 14px;cursor:pointer;background:transparent;color:var(--texte)}
+.choix button[aria-pressed=true]{background:var(--texte);color:var(--fond);border-color:var(--texte)}
+.couleurs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.couleur{display:flex;flex-direction:column;gap:8px;font-size:14px;color:var(--doux)}
+.pastilles{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.pastilles button{width:28px;height:28px;border-radius:50%;border:2px solid #2a3442;cursor:pointer;padding:0}
+.pastilles button[aria-pressed=true]{outline:2px solid var(--texte);outline-offset:2px}
+.pastilles input{width:30px;height:30px;border:0;padding:0;background:none;cursor:pointer}
+.champ{width:100%;font:inherit;font-size:16px;padding:11px 13px;border-radius:12px;border:1px solid var(--trait);background:#0d141e;color:var(--texte)}
+.fichier{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--doux)}
+.fichier label{cursor:pointer}
+.note{font-size:13px;color:var(--doux);margin:8px 0 0}
+.resume{margin-top:24px;padding-top:18px;border-top:1px solid var(--trait);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.resume .total{font-size:15px;color:var(--doux)}.resume .total b{font-size:28px;color:var(--texte)}
+.etapes{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:80px}
+.etape{border-top:1px solid var(--trait);padding-top:16px}.etape b{display:block;font-size:18px;margin-bottom:6px}.etape p{margin:0;color:var(--doux);font-size:15px}
+.questions{padding-bottom:80px}.questions>*{max-width:760px}
+details{border-top:1px solid var(--trait);padding:14px 0}details summary{cursor:pointer;font-weight:600}details p{color:var(--doux);margin:10px 0 0}
+.bas{border-top:1px solid var(--trait);color:var(--doux);font-size:14px}
+.bas div{max-width:1080px;margin:0 auto;padding:28px 20px;display:flex;flex-wrap:wrap;gap:18px 28px}
+[hidden]{display:none!important}
+@media (max-width:900px){.supports{grid-template-columns:1fr}.atelier{grid-template-columns:1fr}.apercus{position:static}.etapes{grid-template-columns:1fr}}
+@media (max-width:820px){.hero{grid-template-columns:1fr;text-align:center}}
+</style></head><body>
+<header class="haut"><a class="app" href="../"><img src="../images/icone.png" alt=""><b>Alpsky</b></a><nav class="langues" aria-label="Langue"><button data-l="fr">FR</button><button data-l="en">EN</button><button data-l="it">IT</button><button data-l="de">DE</button></nav></header>
+
+<section class="hero">
+ <div>
+  <h1 data-t="titre">Votre marque dans le ciel suisse</h1>
+  <p data-t="texte">Dans Alpsky, les joueurs volent au-dessus de la vraie Suisse. Une montgolfière, un dirigeable ou un avion à banderole peut porter votre logo et vos couleurs, là où ils passent.</p>
+  <a class="bouton bleu" href="#atelier" data-t="cta">Composer mon emplacement</a>
+ </div>
+ <div class="vue"><canvas id="c-ouverture" width="800" height="1100" role="img" aria-label="Montgolfière sponsor au-dessus de la vallée de Lauterbrunnen, capture du jeu"></canvas></div>
+</section>
+
+<section>
+ <h2 data-t="t-supports">Trois supports</h2>
+ <p class="intro" data-t="i-supports">Chaque objet vole vraiment dans le jeu : les montgolfières flottent près des villages, le dirigeable fait le tour de la région, l'avion tire sa banderole au-dessus des vallées. Les images de cette page sont des captures du jeu.</p>
+ <div class="supports">
+  <article class="support"><canvas id="c-carte-ballon" width="800" height="1000" role="img" aria-label="Montgolfière"></canvas><div>
+   <h3 data-t="n-ballon">Montgolfière</h3>
+   <p data-t="d-ballon">Un ballon de 20 m, logo sur un panneau de 15 × 11 m visible des deux côtés. Pour un logo carré ou vertical.</p>
+   <p class="prix"><b data-prix="ballon">29 CHF</b> <span data-t="mois">par mois et par région</span></p></div></article>
+  <article class="support"><canvas id="c-carte-dirigeable" width="800" height="1000" role="img" aria-label="Dirigeable"></canvas><div>
+   <h3 data-t="n-dirigeable">Dirigeable</h3>
+   <p data-t="d-dirigeable">75 m de long, la taille d'un vrai dirigeable publicitaire, un seul par région. Logo de 36 × 10 m sur les deux flancs. Pour un logo large.</p>
+   <p class="prix"><b data-prix="dirigeable">99 CHF</b> <span data-t="mois">par mois et par région</span></p></div></article>
+  <article class="support"><canvas id="c-carte-avion" width="800" height="1000" role="img" aria-label="Avion à banderole"></canvas><div>
+   <h3 data-t="n-avion">Avion à banderole</h3>
+   <p data-t="d-avion">Un monomoteur à vos couleurs qui tire une banderole de 30 × 9 m, deux avions dans les grandes régions. Pour un logo long ou un message court.</p>
+   <p class="prix"><b data-prix="avion">49 CHF</b> <span data-t="mois">par mois et par région</span></p></div></article>
+ </div>
+ <p class="note" style="margin-top:-56px;padding-bottom:72px" data-t="n-lancement">Prix de lancement, réservés aux premiers sponsors : ils restent les vôtres pendant toute la durée du contrat, jusqu'à 12 mois.</p>
+</section>
+
+<section id="atelier">
+ <h2 data-t="t-atelier">Composez votre emplacement</h2>
+ <p class="intro" data-t="i-atelier">Choisissez le support, vos couleurs et déposez votre logo. L'aperçu est un rendu du jeu repeint à vos couleurs. Votre logo reste dans votre navigateur : rien n'est envoyé tant que vous ne nous écrivez pas.</p>
+ <div class="atelier">
+  <div class="apercus">
+   <div class="vue"><canvas id="c-apercu" width="800" height="1000" role="img" aria-label="Aperçu"></canvas></div>
+   <div class="vue" id="v-banderole" hidden><canvas id="c-banderole" width="800" height="1000" role="img" aria-label="Aperçu de la banderole"></canvas></div>
+  </div>
+  <div class="reglages">
+   <h3 data-t="r-support">Support</h3>
+   <div class="choix" id="supports">
+    <button data-s="ballon" data-t="n-ballon">Montgolfière</button><button data-s="dirigeable" data-t="n-dirigeable">Dirigeable</button><button data-s="avion" data-t="n-avion">Avion à banderole</button>
+   </div>
+   <h3 data-t="r-region">Région</h3>
+   <div class="choix" id="regions">
+    <button data-r="jungfrau">Oberland bernois</button><button data-r="zermatt">Zermatt</button>
+   </div>
+   <p class="note" id="places"></p>
+
+   <h3 data-t="r-couleurs">Couleurs</h3>
+   <div class="couleurs">
+    <div class="couleur"><span id="l-c1">Couleur 1</span><div class="pastilles" id="p-c1"></div></div>
+    <div class="couleur" id="b-c2"><span id="l-c2">Couleur 2</span><div class="pastilles" id="p-c2"></div></div>
+   </div>
+   <div id="b-motif"><h3 data-t="r-motif">Motif</h3>
+    <div class="choix" id="motifs"><button data-m="fuseaux" data-t="m-fuseaux">Fuseaux</button><button data-m="uni" data-t="m-uni">Uni</button></div></div>
+
+   <div id="b-banderole" hidden>
+    <h3 data-t="r-banderole">Banderole</h3>
+    <div class="couleurs">
+     <div class="couleur"><span data-t="l-fond">Fond</span><div class="pastilles" id="p-fond"></div></div>
+     <div class="couleur"><span data-t="l-encre">Texte et liserés</span><div class="pastilles" id="p-encre"></div></div>
+    </div>
+    <h3 data-t="r-message">Message</h3>
+    <input class="champ" id="message" maxlength="40" placeholder="Votre message ou votre logo" data-tp="ph-message">
+    <p class="note" data-t="n-message">40 caractères au plus. Un logo déposé remplace le message.</p>
+   </div>
+
+   <h3 data-t="r-logo">Logo</h3>
+   <div class="fichier"><label class="bouton" for="logo" data-t="choisir">Choisir un fichier</label><input type="file" id="logo" accept="image/png,image/svg+xml,image/jpeg,image/webp" hidden><span id="nom-logo" data-t="aucun">PNG ou SVG, fond transparent de préférence</span><button class="choix" id="retirer" hidden style="background:none;border:0;color:var(--bleu);cursor:pointer;font:inherit;font-size:14px" data-t="retirer">Retirer</button></div>
+   <p class="note" data-t="n-exemple">Sans logo, l'aperçu montre une marque fictive.</p>
+
+   <h3 data-t="r-duree">Durée</h3>
+   <div class="choix" id="durees"><button data-d="1" data-t="d1">1 mois</button><button data-d="3" data-t="d3">3 mois, -10 %</button><button data-d="12" data-t="d12">12 mois, -20 %</button></div>
+   <p class="note" data-t="n-duree">Le contrat commence le 1er du mois. Plusieurs régions : -15 % dès trois.</p>
+
+   <div class="resume">
+    <div class="total"><b id="prix">29 CHF</b> <span id="total-detail"></span></div>
+    <a class="bouton bleu" id="demander" href="#" data-t="demander">Demander cet emplacement</a>
+   </div>
+   <p class="note" data-t="n-demander">Le bouton prépare un e-mail avec vos choix : joignez-y votre logo. Nous relisons chaque logo et chaque message avant la mise en ligne.</p>
+  </div>
+ </div>
+</section>
+
+<section>
+ <h2 data-t="t-etapes">Comment ça se passe</h2>
+ <div class="etapes" style="margin-top:24px">
+  <div class="etape"><b data-t="e1">1. Vous composez</b><p data-t="e1p">Support, région, couleurs, logo et durée, ici même. L'e-mail part avec vos choix, vous y joignez votre logo en bonne qualité.</p></div>
+  <div class="etape"><b data-t="e2">2. Nous validons</b><p data-t="e2p">Nous relisons le logo, vérifions le rendu dans le jeu et vous envoyons une capture avec la facture. L'emplacement vous est réservé 7 jours.</p></div>
+  <div class="etape"><b data-t="e3">3. Il vole</b><p data-t="e3p">Dès le paiement reçu, votre emplacement vole le 1er du mois suivant, pour la durée choisie. Chaque mois, vous recevez le nombre de vues de votre logo.</p></div>
+ </div>
+</section>
+
+<section class="questions">
+ <h2 data-t="t-questions">Questions</h2>
+ <details><summary data-t="q1">Qui voit mon logo ?</summary><p data-t="r1">Les joueurs d'Alpsky qui volent dans la région choisie. Les objets se déplacent dans le ciel, on les croise en vol et on peut les photographier avec le mode photo du jeu.</p></details>
+ <details><summary data-t="q2">Quels formats de logo ?</summary><p data-t="r2">PNG ou SVG avec un fond transparent, au moins 1000 px de large. Les marges vides sont retirées automatiquement et le logo est cadré pour garder ses proportions.</p></details>
+  <details><summary data-t="q4">Quels contenus sont refusés ?</summary><p data-t="r4">Les contenus trompeurs, choquants, politiques, ou qui ne respectent pas les règles de l'App Store. Nous relisons tout à la main.</p></details>
+ <details><summary data-t="q5">Comment savoir si mon logo est vu ?</summary><p data-t="r5">Le jeu compte une vue quand votre logo est à l'écran, pas caché par le relief, assez grand pour être lu, pendant au moins une seconde. Vous recevez chaque mois le total des vues et du temps passé à l'écran. Un dirigeable ou un avion qu'un joueur n'a pas croisé depuis quelques minutes vient passer près de lui : votre logo ne reste pas au fond d'une vallée.</p></details>
+ <details><summary data-t="q6">Et si le jeu grandit ?</summary><p data-t="r6">Votre prix reste le même jusqu'à la fin de votre contrat. Pour les nouveaux contrats, les prix suivent ensuite les vues mesurées dans le jeu : 6 CHF pour 1 000 vues, jamais moins que le prix de lancement. Le prix du mois est toujours celui de cette page. À la fin d'un contrat signé au prix de lancement, vous gardez 20 % de remise sur le renouvellement.</p></details>
+ <details><summary data-t="q7">Puis-je changer de logo en cours de contrat ?</summary><p data-t="r7">Oui, une fois par mois sans frais. Chaque changement est relu avant sa mise en ligne.</p></details>
+ <details><summary data-t="q8">Et si l'emplacement est déjà pris ?</summary><p data-t="r8">Écrivez-nous quand même : nous vous plaçons sur la liste d'attente et vous prévenons dès qu'il se libère. Le sponsor en place a la priorité pour renouveler jusqu'à 30 jours avant la fin de son contrat.</p></details>
+</section>
+
+<footer class="bas"><div>
+ <span>© 2026 Alpsky</span>
+ <a href="../" data-t="jeu">Le jeu</a>
+ <a href="mailto:work@fabdream.art">work@fabdream.art</a>
+ <a href="conditions/" id="lien-cgv" data-t="cgv">Conditions</a>
+ <a href="../confidentialite/" data-t="conf">Confidentialité</a>
+</div></footer>
+
+<script>
+// ---------- textes ----------
+const T={
+en:{"n-exemple":"Without a logo, the preview shows a fictional brand.",titre:"Your brand in the Swiss sky",texte:"In Alpsky, players fly over the real Switzerland. A hot-air balloon, an airship or a banner plane can carry your logo and your colours, right where they fly.",cta:"Design my placement","t-supports":"Three supports","i-supports":"Each object really flies in the game: balloons float near the villages, the airship circles the region, the plane tows its banner over the valleys. The images on this page are captures from the game.","n-ballon":"Hot-air balloon","d-ballon":"A 20 m balloon, logo on a 15 × 11 m panel visible from both sides. For a square or vertical logo.","n-dirigeable":"Airship","d-dirigeable":"62 m long, only one per region. A 30 × 8.5 m logo on both sides. For a wide logo.","n-avion":"Banner plane","d-avion":"A single-engine plane in your colours towing a 30 × 5 m banner. For a long logo or a short message.",mois:"per month and per region","t-atelier":"Design your placement","i-atelier":"Choose the support, your colours and drop your logo. The preview is a render from the game repainted in your colours. Your logo stays in your browser: nothing is sent until you write to us.","r-support":"Support","r-region":"Region","r-couleurs":"Colours","r-motif":"Pattern","m-fuseaux":"Gores","m-uni":"Plain","r-banderole":"Banner","l-fond":"Background","l-encre":"Text and edges","r-message":"Message","ph-message":"Your message, or drop a logo","n-message":"40 characters at most. A logo replaces the message.","r-logo":"Logo",choisir:"Choose a file",aucun:"PNG or SVG, transparent background preferred",retirer:"Remove",demander:"Request this placement","n-demander":"The button prepares an email with your choices: attach your logo to it. We review every logo and every message before it goes live.","t-etapes":"How it works",e1:"1. You design",e1p:"Support, region, colours and logo, right here.",e2:"2. You write to us",e2p:"The email goes out with your choices, you attach your logo in good quality.",e3:"3. We put it in the sky",e3p:"We check the render in the game, send you a capture, then your placement flies for the chosen period.","t-questions":"Questions",q1:"Who sees my logo?",r1:"Alpsky players who fly in the chosen region. The objects move through the sky, players meet them in flight and can photograph them with the game's photo mode.",q2:"Which logo formats?",r2:"PNG or SVG with a transparent background, at least 1000 px wide. Empty margins are removed automatically and the logo is fitted to keep its proportions.",q3:"Can I change my colours or my logo?",r3:"Yes, write to us. Every change is reviewed before it goes live.",q4:"Which content is refused?",r4:"Misleading, shocking or political content, or anything that breaks the App Store rules. We review everything by hand.",jeu:"The game",conf:"Privacy",c1:"Colour 1",c2:"Colour 2",accent:"Accents",corps:"Body and wings",bandes:"Stripes",coque:"Hull",places:n=>n+" placements in this region",place1:"One placement in this region",libre:"YOUR LOGO HERE",libreB:"YOUR MESSAGE HERE",sujet:"Alpsky sponsor request",corpsMail:"Hello,\n\nI would like to request this placement in Alpsky:\n",joindre:"\nMy logo is attached to this email.\n\nName:\nCompany:\nPhone:\n"},
+it:{"n-exemple":"Senza logo, l'anteprima mostra un marchio fittizio.",titre:"Il tuo marchio nel cielo svizzero",texte:"In Alpsky i giocatori volano sopra la vera Svizzera. Una mongolfiera, un dirigibile o un aereo con striscione può portare il tuo logo e i tuoi colori, proprio dove passano.",cta:"Componi il mio spazio","t-supports":"Tre supporti","i-supports":"Ogni oggetto vola davvero nel gioco: le mongolfiere fluttuano vicino ai villaggi, il dirigibile fa il giro della regione, l'aereo traina il suo striscione sopra le valli. Le immagini di questa pagina sono catture del gioco.","n-ballon":"Mongolfiera","d-ballon":"Un pallone di 20 m, logo su un pannello di 15 × 11 m visibile dai due lati. Per un logo quadrato o verticale.","n-dirigeable":"Dirigibile","d-dirigeable":"62 m di lunghezza, uno solo per regione. Logo di 30 × 8,5 m sui due fianchi. Per un logo largo.","n-avion":"Aereo con striscione","d-avion":"Un monomotore ai tuoi colori che traina uno striscione di 30 × 5 m. Per un logo lungo o un messaggio breve.",mois:"al mese e per regione","t-atelier":"Componi il tuo spazio","i-atelier":"Scegli il supporto, i tuoi colori e carica il tuo logo. L'anteprima è un rendering del gioco ridipinto con i tuoi colori. Il logo resta nel tuo browser: non viene inviato nulla finché non ci scrivi.","r-support":"Supporto","r-region":"Regione","r-couleurs":"Colori","r-motif":"Motivo","m-fuseaux":"Spicchi","m-uni":"Tinta unita","r-banderole":"Striscione","l-fond":"Sfondo","l-encre":"Testo e bordi","r-message":"Messaggio","ph-message":"Il tuo messaggio, o carica un logo","n-message":"40 caratteri al massimo. Un logo sostituisce il messaggio.","r-logo":"Logo",choisir:"Scegli un file",aucun:"PNG o SVG, meglio con sfondo trasparente",retirer:"Rimuovi",demander:"Richiedi questo spazio","n-demander":"Il pulsante prepara un'e-mail con le tue scelte: allega il tuo logo. Rileggiamo ogni logo e ogni messaggio prima della messa in linea.","t-etapes":"Come funziona",e1:"1. Componi",e1p:"Supporto, regione, colori e logo, qui.",e2:"2. Ci scrivi",e2p:"L'e-mail parte con le tue scelte, alleghi il logo in buona qualità.",e3:"3. Lo mettiamo in volo",e3p:"Verifichiamo il rendering nel gioco, ti mandiamo una cattura, poi il tuo spazio vola per la durata scelta.","t-questions":"Domande",q1:"Chi vede il mio logo?",r1:"I giocatori di Alpsky che volano nella regione scelta. Gli oggetti si muovono nel cielo, si incontrano in volo e si possono fotografare con la modalità foto del gioco.",q2:"Quali formati di logo?",r2:"PNG o SVG con sfondo trasparente, almeno 1000 px di larghezza. I margini vuoti vengono tolti automaticamente e il logo viene inquadrato mantenendo le proporzioni.",q3:"Posso cambiare colori o logo?",r3:"Sì, scrivici. Ogni modifica viene riletta prima della messa in linea.",q4:"Quali contenuti vengono rifiutati?",r4:"Contenuti ingannevoli, scioccanti, politici o che non rispettano le regole dell'App Store. Rileggiamo tutto a mano.",jeu:"Il gioco",conf:"Privacy",c1:"Colore 1",c2:"Colore 2",accent:"Dettagli",corps:"Fusoliera e ali",bandes:"Bande",coque:"Scafo",places:n=>n+" spazi in questa regione",place1:"Un solo spazio in questa regione",libre:"IL TUO LOGO QUI",libreB:"IL TUO MESSAGGIO QUI",sujet:"Richiesta sponsor Alpsky",corpsMail:"Buongiorno,\n\nvorrei richiedere questo spazio in Alpsky:\n",joindre:"\nIl mio logo è allegato a questa e-mail.\n\nNome:\nAzienda:\nTelefono:\n"},
+de:{"n-exemple":"Ohne Logo zeigt die Vorschau eine erfundene Marke.",titre:"Ihre Marke am Schweizer Himmel",texte:"In Alpsky fliegen die Spieler über die echte Schweiz. Ein Heissluftballon, ein Luftschiff oder ein Bannerflugzeug trägt Ihr Logo und Ihre Farben genau dort, wo sie unterwegs sind.",cta:"Meinen Platz gestalten","t-supports":"Drei Werbeträger","i-supports":"Jedes Objekt fliegt wirklich im Spiel: Die Ballone schweben bei den Dörfern, das Luftschiff kreist über der Region, das Flugzeug zieht sein Banner über die Täler. Die Bilder auf dieser Seite sind Aufnahmen aus dem Spiel.","n-ballon":"Heissluftballon","d-ballon":"Ein 20-m-Ballon, Logo auf einer Fläche von 15 × 11 m, von beiden Seiten sichtbar. Für ein quadratisches oder hohes Logo.","n-dirigeable":"Luftschiff","d-dirigeable":"62 m lang, nur eines pro Region. Logo von 30 × 8,5 m auf beiden Seiten. Für ein breites Logo.","n-avion":"Bannerflugzeug","d-avion":"Ein einmotoriges Flugzeug in Ihren Farben zieht ein Banner von 30 × 5 m. Für ein langes Logo oder eine kurze Botschaft.",mois:"pro Monat und Region","t-atelier":"Gestalten Sie Ihren Platz","i-atelier":"Wählen Sie den Werbeträger und Ihre Farben und laden Sie Ihr Logo hoch. Die Vorschau ist eine Aufnahme aus dem Spiel in Ihren Farben. Ihr Logo bleibt in Ihrem Browser: Nichts wird gesendet, bevor Sie uns schreiben.","r-support":"Werbeträger","r-region":"Region","r-couleurs":"Farben","r-motif":"Muster","m-fuseaux":"Bahnen","m-uni":"Einfarbig","r-banderole":"Banner","l-fond":"Hintergrund","l-encre":"Text und Ränder","r-message":"Botschaft","ph-message":"Ihre Botschaft, oder ein Logo hochladen","n-message":"Höchstens 40 Zeichen. Ein Logo ersetzt die Botschaft.","r-logo":"Logo",choisir:"Datei wählen",aucun:"PNG oder SVG, am besten mit transparentem Hintergrund",retirer:"Entfernen",demander:"Diesen Platz anfragen","n-demander":"Der Knopf bereitet eine E-Mail mit Ihrer Auswahl vor: Hängen Sie Ihr Logo an. Wir prüfen jedes Logo und jede Botschaft, bevor sie online gehen.","t-etapes":"So läuft es ab",e1:"1. Sie gestalten",e1p:"Werbeträger, Region, Farben und Logo, direkt hier.",e2:"2. Sie schreiben uns",e2p:"Die E-Mail geht mit Ihrer Auswahl raus, Sie hängen Ihr Logo in guter Qualität an.",e3:"3. Wir bringen es in die Luft",e3p:"Wir prüfen die Darstellung im Spiel, schicken Ihnen eine Aufnahme, dann fliegt Ihr Platz für die gewählte Dauer.","t-questions":"Fragen",q1:"Wer sieht mein Logo?",r1:"Die Alpsky-Spieler, die in der gewählten Region fliegen. Die Objekte bewegen sich am Himmel, man begegnet ihnen im Flug und kann sie mit dem Fotomodus des Spiels fotografieren.",q2:"Welche Logoformate?",r2:"PNG oder SVG mit transparentem Hintergrund, mindestens 1000 px breit. Leere Ränder werden automatisch entfernt und das Logo wird in seinen Proportionen eingepasst.",q3:"Kann ich Farben oder Logo ändern?",r3:"Ja, schreiben Sie uns. Jede Änderung wird vor der Veröffentlichung geprüft.",q4:"Welche Inhalte werden abgelehnt?",r4:"Irreführende, schockierende oder politische Inhalte, oder alles, was gegen die Regeln des App Store verstösst. Wir prüfen alles von Hand.",jeu:"Das Spiel",conf:"Datenschutz",c1:"Farbe 1",c2:"Farbe 2",accent:"Akzente",corps:"Rumpf und Flügel",bandes:"Streifen",coque:"Hülle",places:n=>n+" Plätze in dieser Region",place1:"Ein einziger Platz in dieser Region",libre:"IHR LOGO HIER",libreB:"IHRE BOTSCHAFT HIER",sujet:"Sponsoranfrage Alpsky",corpsMail:"Guten Tag\n\nIch möchte diesen Platz in Alpsky anfragen:\n",joindre:"\nMein Logo ist an diese E-Mail angehängt.\n\nName:\nFirma:\nTelefon:\n"}};
+const FR={};document.querySelectorAll('[data-t]').forEach(e=>FR[e.dataset.t]=e.innerHTML);
+Object.assign(FR,{c1:"Couleur 1",c2:"Couleur 2",accent:"Accents",corps:"Corps et ailes",bandes:"Bandes",coque:"Coque",places:n=>n+" emplacements dans cette région",place1:"Un seul emplacement dans cette région",libre:"VOTRE LOGO ICI",libreB:"VOTRE MESSAGE ICI","ph-message":"Votre message, ou déposez un logo",sujet:"Demande de sponsor Alpsky",corpsMail:"Bonjour,\n\nJe souhaite réserver cet emplacement dans Alpsky :\n",joindre:"\nMon logo est joint à cet e-mail.\n\nNom :\nEntreprise :\nTéléphone :\n"});
+Object.assign(FR,{libres:(n,m)=>`${n} sur ${m} libre${n>1?'s':''} dans cette région`,complet:"Complet dans cette région : liste d'attente",attente:"Rejoindre la liste d'attente",detail:(d,p)=>`${d} mois à ${p} CHF${d>1?', remise comprise':''}`});
+// (16/12) les textes ajoutés ou changés avec la grille de prix, les durées et les vues
+Object.assign(T.en,{"d-dirigeable":"75 m long, the size of a real advertising airship, only one per region. A 36 × 10 m logo on both sides. For a wide logo.","d-avion":"A single-engine plane in your colours towing a 30 × 9 m banner, two planes in the large regions. For a long logo or a short message.","n-lancement":"Launch prices, reserved for the first sponsors: they stay yours for the whole contract, up to 12 months.","r-duree":"Duration",d1:"1 month",d3:"3 months, -10%",d12:"12 months, -20%","n-duree":"The contract starts on the 1st of the month. Several regions: -15% from three.",e1:"1. You design",e1p:"Support, region, colours, logo and duration, right here. The email goes out with your choices, you attach your logo in good quality.",e2:"2. We validate",e2p:"We review the logo, check the render in the game and send you a capture with the invoice. The placement is held for you for 7 days.",e3:"3. It flies",e3p:"Once payment is received, your placement flies from the 1st of the following month, for the chosen duration. Every month you receive the number of views of your logo.",q5:"How do I know my logo is seen?",r5:"The game counts a view when your logo is on screen, not hidden by the terrain, large enough to read, for at least one second. Every month you receive the total views and time on screen. An airship or a plane that a player has not met for a few minutes comes to pass near them: your logo does not stay at the back of a valley.",q6:"What if the game grows?",r6:"Your price stays the same until the end of your contract. For new contracts, prices then follow the views measured in the game: CHF 6 per 1,000 views, never below the launch price. The price of the month is always the one on this page. At the end of a contract signed at the launch price, you keep 20% off the renewal.",q7:"Can I change my logo during the contract?",r7:"Yes, once a month at no cost. Every change is reviewed before it goes live.",q8:"What if the placement is already taken?",r8:"Write to us anyway: we put you on the waiting list and let you know as soon as it frees up. The current sponsor has priority to renew until 30 days before the end of their contract.",cgv:"Terms",libres:(n,m)=>`${n} of ${m} free in this region`,complet:"Full in this region: waiting list",attente:"Join the waiting list",detail:(d,p)=>`${d} month${d>1?'s':''} at ${p} CHF${d>1?', discount included':''}`});
+Object.assign(T.it,{"d-dirigeable":"75 m di lunghezza, la taglia di un vero dirigibile pubblicitario, uno solo per regione. Logo di 36 × 10 m sui due fianchi. Per un logo largo.","d-avion":"Un monomotore ai tuoi colori che traina uno striscione di 30 × 9 m, due aerei nelle grandi regioni. Per un logo lungo o un messaggio breve.","n-lancement":"Prezzi di lancio, riservati ai primi sponsor: restano tuoi per tutta la durata del contratto, fino a 12 mesi.","r-duree":"Durata",d1:"1 mese",d3:"3 mesi, -10%",d12:"12 mesi, -20%","n-duree":"Il contratto inizia il 1° del mese. Più regioni: -15% da tre.",e1:"1. Componi",e1p:"Supporto, regione, colori, logo e durata, qui. L'e-mail parte con le tue scelte, alleghi il logo in buona qualità.",e2:"2. Convalidiamo",e2p:"Rileggiamo il logo, verifichiamo il rendering nel gioco e ti mandiamo una cattura con la fattura. Lo spazio resta riservato per 7 giorni.",e3:"3. Vola",e3p:"Ricevuto il pagamento, il tuo spazio vola dal 1° del mese successivo, per la durata scelta. Ogni mese ricevi il numero di visualizzazioni del tuo logo.",q5:"Come so se il mio logo viene visto?",r5:"Il gioco conta una visualizzazione quando il logo è sullo schermo, non nascosto dal rilievo, abbastanza grande da essere letto, per almeno un secondo. Ogni mese ricevi il totale delle visualizzazioni e del tempo sullo schermo. Un dirigibile o un aereo che un giocatore non incrocia da qualche minuto gli passa vicino: il tuo logo non resta in fondo a una valle.",q6:"E se il gioco cresce?",r6:"Il tuo prezzo resta lo stesso fino alla fine del contratto. Per i nuovi contratti, i prezzi seguono poi le visualizzazioni misurate nel gioco: 6 CHF ogni 1 000, mai meno del prezzo di lancio. Il prezzo del mese è sempre quello di questa pagina. Alla fine di un contratto firmato al prezzo di lancio, mantieni il 20% di sconto sul rinnovo.",q7:"Posso cambiare logo durante il contratto?",r7:"Sì, una volta al mese senza costi. Ogni modifica viene riletta prima della messa in linea.",q8:"E se lo spazio è già preso?",r8:"Scrivici comunque: ti mettiamo in lista d'attesa e ti avvisiamo appena si libera. Lo sponsor attuale ha la priorità per rinnovare fino a 30 giorni prima della fine del contratto.",cgv:"Condizioni",libres:(n,m)=>`${n} su ${m} liberi in questa regione`,complet:"Completo in questa regione: lista d'attesa",attente:"Entra in lista d'attesa",detail:(d,p)=>`${d} ${d>1?'mesi':'mese'} a ${p} CHF${d>1?', sconto incluso':''}`});
+Object.assign(T.de,{"d-dirigeable":"75 m lang, so gross wie ein echtes Werbeluftschiff, nur eines pro Region. Logo von 36 × 10 m auf beiden Seiten. Für ein breites Logo.","d-avion":"Ein einmotoriges Flugzeug in Ihren Farben zieht ein Banner von 30 × 9 m, zwei Flugzeuge in den grossen Regionen. Für ein langes Logo oder eine kurze Botschaft.","n-lancement":"Einführungspreise für die ersten Sponsoren: Sie gelten für die ganze Vertragsdauer, bis zu 12 Monate.","r-duree":"Dauer",d1:"1 Monat",d3:"3 Monate, -10 %",d12:"12 Monate, -20 %","n-duree":"Der Vertrag beginnt am 1. des Monats. Mehrere Regionen: -15 % ab drei.",e1:"1. Sie gestalten",e1p:"Werbeträger, Region, Farben, Logo und Dauer, direkt hier. Die E-Mail geht mit Ihrer Auswahl raus, Sie hängen Ihr Logo in guter Qualität an.",e2:"2. Wir prüfen",e2p:"Wir prüfen das Logo und die Darstellung im Spiel und schicken Ihnen eine Aufnahme mit der Rechnung. Der Platz bleibt 7 Tage für Sie reserviert.",e3:"3. Es fliegt",e3p:"Nach Zahlungseingang fliegt Ihr Platz ab dem 1. des folgenden Monats für die gewählte Dauer. Jeden Monat erhalten Sie die Anzahl der Aufrufe Ihres Logos.",q5:"Woher weiss ich, dass mein Logo gesehen wird?",r5:"Das Spiel zählt einen Aufruf, wenn Ihr Logo auf dem Bildschirm ist, nicht vom Gelände verdeckt, gross genug zum Lesen, mindestens eine Sekunde lang. Jeden Monat erhalten Sie die Summe der Aufrufe und der Zeit auf dem Bildschirm. Ein Luftschiff oder Flugzeug, dem ein Spieler seit einigen Minuten nicht begegnet ist, fliegt in seiner Nähe vorbei: Ihr Logo bleibt nicht hinten im Tal.",q6:"Und wenn das Spiel wächst?",r6:"Ihr Preis bleibt bis zum Ende Ihres Vertrags gleich. Für neue Verträge richten sich die Preise danach nach den im Spiel gemessenen Sichtkontakten: 6 CHF pro 1000, nie unter dem Einführungspreis. Es gilt immer der Monatspreis auf dieser Seite. Nach einem Vertrag zum Einführungspreis erhalten Sie 20 % Rabatt auf die Verlängerung.",q7:"Kann ich mein Logo während des Vertrags ändern?",r7:"Ja, einmal pro Monat kostenlos. Jede Änderung wird vor der Veröffentlichung geprüft.",q8:"Und wenn der Platz schon vergeben ist?",r8:"Schreiben Sie uns trotzdem: Wir setzen Sie auf die Warteliste und melden uns, sobald er frei wird. Der aktuelle Sponsor hat bis 30 Tage vor Vertragsende Vorrang bei der Verlängerung.",cgv:"Bedingungen",libres:(n,m)=>`${n} von ${m} frei in dieser Region`,complet:"In dieser Region ausgebucht: Warteliste",attente:"Auf die Warteliste",detail:(d,p)=>`${d} ${d>1?'Monate':'Monat'} zu ${p} CHF${d>1?', Rabatt inbegriffen':''}`});
+T.fr=FR;let L='fr';const t=k=>T[L][k]??FR[k];
+
+// ---------- état ----------
+// prix de lancement (CHF par mois et par région) ; placesSponsors donne le prix du mois de chaque région (PRIXR)
+const PRIX={ballon:29,dirigeable:99,avion:49},REMISE={1:0,3:.10,12:.20};
+// le nombre total d'emplacements (le même que dans le jeu) ; les places libres viennent du serveur quand il répond
+const PLACES={jungfrau:{ballon:6,dirigeable:1,avion:2},zermatt:{ballon:3,dirigeable:1,avion:1}},LIBRES={},PRIXR={};
+const API='https://europe-west6-alpsky-prod.cloudfunctions.net/placesSponsors';
+const REGIONS={jungfrau:"Oberland bernois",zermatt:"Zermatt"};
+async function libres(r){if(r in LIBRES)return;LIBRES[r]=null;try{const j=await fetch(API+'?region='+r).then(x=>x.ok?x.json():null);if(j?.places){LIBRES[r]=j.places;if(j.prix)PRIXR[r]=j.prix;majour(false)}}catch(_){}}
+const PAL=['#d7262e','#ffffff','#0b2f6b','#00a1ff','#f2c230','#1f7a4d','#111418','#f28c28','#7a3fbf','#e85d9a'];
+const E={support:'ballon',region:'jungfrau',duree:12,motif:'fuseaux',c1:'#d7262e',c2:'#ffffff',fond:'#ffffff',encre:'#d7262e',message:'',logo:null,nomLogo:''};
+const EXEMPLE_MSG='CIMALÙ · CHOCOLAT D\'ALTITUDE';
+const DEFAUTS={ballon:['#d7262e','#ffffff'],dirigeable:['#0d2b55','#f4f6f8'],avion:['#0b2f6b','#f2c230']};
+
+// ---------- images du jeu ----------
+// Chaque vue vient de plusieurs prises du même instant du jeu : l'objet peint en noir (k) et en blanc (w), la carte des
+// deux zones de couleur, la réponse du jeu à un gris (courbe, selon la lumière du pixel) et la projection du cadre du
+// logo sur l'image (polynôme u, v -> x, y). Une couleur c se rend alors comme k + (w - k) × g(c) : ombres, reflets,
+// lumière du soir et étalonnage du jeu gardés, logo compris.
+let VUES={};const IM={},EX={};
+function img(src){return new Promise((ok,ko)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=ko;i.src=src})}
+function donnees(i){const c=document.createElement('canvas');c.width=i.naturalWidth;c.height=i.naturalHeight;const g=c.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);return g.getImageData(0,0,c.width,c.height)}
+const NIV=[0,.25,.5,.75,1];
+async function charger(nom){
+ if(IM[nom])return IM[nom];
+ const[k,w,z]=await Promise.all(['-k.jpg','-w.jpg','-zones.png'].map(s=>img('images/'+nom+s)));
+ const d={k:donnees(k).data,w:donnees(w).data,z:donnees(z).data,l:k.naturalWidth,h:k.naturalHeight},n=d.l*d.h,c=VUES[nom].courbe;
+ // la courbe en tables de 256 valeurs, une par tranche de lumière et par canal, et pour chaque pixel sa tranche (avec la fraction)
+ const B=c.table.length,nv=c.niv;d.lut=c.table.map(par=>par.map(t=>{const a=new Float32Array(256);for(let x=0;x<256;x++){const s=x/255;let i=0;while(i<nv.length-2&&s>nv[i+1])i++;a[x]=t[i]+(t[i+1]-t[i])*(s-nv[i])/(nv[i+1]-nv[i])}return a}));
+ const mi=c.bornes.map((b,i)=>i<B?(b+c.bornes[i+1])/2:0).slice(0,B);d.b=new Uint8Array(n);d.f=new Float32Array(n);
+ for(let p=0;p<n;p++){const q=p*4,L=(.2126*d.w[q]+.7152*d.w[q+1]+.0722*d.w[q+2])/255;let i=0;while(i<B-2&&L>mi[i+1])i++;d.b[p]=i;d.f[p]=B<2?0:Math.min(1,Math.max(0,(L-mi[i])/(mi[i+1]-mi[i])))}
+ return IM[nom]=d}
+async function exemples(){for(const n of['cimalu','vallistra'])EX[n]=rogner(await img('images/exemple-'+n+'.svg'))}
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+
+// le cadre du logo projeté : (u, v) du cadre (0 à 1, au-delà pour les marges) vers l'image
+function proj(v,u,w){const d=v.deg||3;let x=0,y=0,j=0;for(let m=0;m<=d;m++)for(let n=0;n<=d-m;n++){const t=u**m*w**n;x+=v.px[j]*t;y+=v.py[j]*t;j++}return[x,y]}
+
+// pose une image plate (le cadre étendu de ses marges) sur la vue, triangle par triangle
+function draper(g,v,src,u0,u1,v0,v1){
+ const N=24,M=Math.max(6,Math.round(N*(v1-v0)/(u1-u0)*v.cadre[1]/v.cadre[0]*1.5)),P=[];
+ for(let j=0;j<=M;j++){P.push([]);for(let i=0;i<=N;i++)P[j].push(proj(v,u0+(u1-u0)*i/N,v0+(v1-v0)*j/M))}
+ const sw=src.width/N,sh=src.height/M;
+ const tri=(s,d)=>{
+  const[[x0,y0],[x1,y1],[x2,y2]]=s,[[X0,Y0],[X1,Y1],[X2,Y2]]=d,den=(x1-x0)*(y2-y0)-(x2-x0)*(y1-y0);
+  const a=((X1-X0)*(y2-y0)-(X2-X0)*(y1-y0))/den,c=((X2-X0)*(x1-x0)-(X1-X0)*(x2-x0))/den,b=((Y1-Y0)*(y2-y0)-(Y2-Y0)*(y1-y0))/den,e=((Y2-Y0)*(x1-x0)-(Y1-Y0)*(x2-x0))/den;
+  const cx=(X0+X1+X2)/3,cy=(Y0+Y1+Y2)/3,gr=p=>[p[0]+(p[0]-cx)*.04,p[1]+(p[1]-cy)*.04];   // un peu plus grand : pas de joint visible
+  g.save();g.beginPath();[d[0],d[1],d[2]].map(gr).forEach((p,i)=>i?g.lineTo(...p):g.moveTo(...p));g.closePath();g.clip();
+  g.setTransform(a,b,c,e,X0-a*x0-c*y0,Y0-b*x0-e*y0);g.drawImage(src,0,0);g.restore()};
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){
+  const s=[[i*sw,j*sh],[(i+1)*sw,j*sh],[(i+1)*sw,(j+1)*sh],[i*sw,(j+1)*sh]],d=[P[j][i],P[j][i+1],P[j+1][i+1],P[j+1][i]];
+  tri([s[0],s[1],s[2]],[d[0],d[1],d[2]]);tri([s[0],s[2],s[3]],[d[0],d[2],d[3]])}}
+
+// le logo rogné (marges transparentes ou blanches retirées)
+function rogner(i,alpha){
+ const c=document.createElement('canvas'),W=c.width=i.naturalWidth||i.width,H=c.height=i.naturalHeight||i.height,g=c.getContext('2d');g.drawImage(i,0,0,W,H);
+ const d=g.getImageData(0,0,W,H).data;let x0=W,y0=H,x1=-1,y1=-1;
+ for(let y=0;y<H;y++)for(let x=0;x<W;x++){const q=(y*W+x)*4;if(d[q+3]>16&&(alpha||!(d[q]>245&&d[q+1]>245&&d[q+2]>245))){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<0)return c;const r=document.createElement('canvas');r.width=x1-x0+1;r.height=y1-y0+1;r.getContext('2d').drawImage(c,x0,y0,r.width,r.height,0,0,r.width,r.height);return r}
+
+function texteImage(t,c){const g0=document.createElement('canvas').getContext('2d'),F='900 220px -apple-system,system-ui,sans-serif';g0.font=F;g0.letterSpacing='6px';
+ const w=Math.ceil(g0.measureText(t).width)+20,cv=document.createElement('canvas');cv.width=w;cv.height=300;const g=cv.getContext('2d');g.font=F;g.letterSpacing='6px';g.fillStyle=c;g.textBaseline='middle';g.fillText(t,10,150);return rogner(cv,true)}   // texte blanc possible : rogné sur la transparence seule
+// le cadre à plat, comme le jeu le peint : logo cadré à ses proportions, panneau blanc de la marge autour (montgolfière),
+// ou la banderole entière (fond, liserés, logo ou message)
+function cadreAPlat(v,o){
+ const[cw,ch]=v.cadre,ppm=1400/cw;let u0=0,u1=1,v0=0,v1=1;
+ if(o.banderole){u0=-1/cw;u1=1+1/cw;v0=-(9-ch)/2/ch;v1=1+(9-ch)/2/ch}   // banderole de 30 × 9 m, cadre du logo 28 × 7,6
+ else if(o.panneau){const m=v.marge;u0=-m/cw;u1=1+m/cw;v0=-m/ch;v1=1+m/ch}
+ const W=Math.round((u1-u0)*cw*ppm),H=Math.round((v1-v0)*ch*ppm),c=document.createElement('canvas');c.width=W;c.height=H;const q=c.getContext('2d');
+ const X=u=>(u-u0)/(u1-u0)*W,Y=w=>(w-v0)/(v1-v0)*H;
+ // comme le jeu (peindreAvion) : le message est une image de texte rognée, cadrée comme un logo
+ const logo=o.logo||(o.banderole&&o.message?texteImage(o.message,o.encre):null);let l=cw,h=ch;if(logo){const r=logo.height/logo.width;h=l*r;if(h>ch){h=ch;l=h/r}}
+ if(o.banderole){
+  q.fillStyle=o.fond;q.fillRect(0,0,W,H);q.fillStyle=o.encre;const li=0.22*ppm;q.fillRect(0,0,W,li);q.fillRect(0,H-li,W,li);
+  }
+ else if(o.panneau&&logo){const pw=(l+2*v.marge)*ppm,ph=(h+2*v.marge)*ppm;q.fillStyle='#fafafa';q.beginPath();q.roundRect(W/2-pw/2,H/2-ph/2,pw,ph,Math.min(pw,ph)*0.1);q.fill()}
+ if(logo)q.drawImage(logo,W/2-l*ppm/2,H/2-h*ppm/2,l*ppm,h*ppm);
+ return[c,u0,u1,v0,v1]}
+
+// rend une vue : couleurs des zones, logo drapé, puis la réponse du jeu pixel par pixel
+async function dessiner(id,nom,o){
+ const cv=document.getElementById(id),g=cv.getContext('2d'),d=await charger(nom),v=VUES[nom],n=d.l*d.h;
+ const a=rgb(o.c1).map(x=>x*255),z=rgb(o.c2).map(x=>x*255),t=g.createImageData(d.l,d.h),T=t.data;
+ for(let p=0,q=0;p<n;p++,q+=4){const w1=d.z[q]/255;for(let j=0;j<3;j++)T[q+j]=a[j]*w1+z[j]*(1-w1);T[q+3]=255}
+ g.putImageData(t,0,0);
+ if(v.cadre&&(o.logo||o.banderole)){const[s,u0,u1,v0,v1]=cadreAPlat(v,o);draper(g,v,s,u0,u1,v0,v1)}
+ const C=g.getImageData(0,0,d.l,d.h),c=C.data,K=d.k,Wd=d.w,lut=d.lut;
+ for(let p=0,q=0;p<n;p++,q+=4){const b=d.b[p],f=d.f[p],A=lut[b],B2=lut[Math.min(b+1,lut.length-1)];
+  for(let j=0;j<3;j++){const x=c[q+j],a=A[j][x];c[q+j]=K[q+j]+(Wd[q+j]-K[q+j])*(a+(B2[j][x]-a)*f)}}
+ g.putImageData(C,0,0)}
+
+// ---------- l'atelier ----------
+function pastilles(id,cle){
+ const el=document.getElementById(id);el.innerHTML='';
+ PAL.forEach(c=>{const b=document.createElement('button');b.style.background=c;b.title=c;b.setAttribute('aria-pressed',E[cle]==c);b.onclick=()=>{E[cle]=c;majour()};el.appendChild(b)});
+ const i=document.createElement('input');i.type='color';i.value=E[cle];i.title='…';i.oninput=()=>{E[cle]=i.value;majour(false)};el.appendChild(i)}
+
+let enCours=0;
+async function majour(refaire=true){
+ const s=E.support,n=++enCours;
+ document.querySelectorAll('#supports button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));
+ document.querySelectorAll('#regions button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==E.region));
+ document.querySelectorAll('#motifs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m==E.motif));
+ libres(E.region);
+ const p=PLACES[E.region][s],lb=LIBRES[E.region]?.[s];
+ document.getElementById('places').textContent=lb?(lb.libres?t('libres')(lb.libres,lb.total):t('complet')):(p>1?t('places')(p):t('place1'));
+ document.getElementById('demander').textContent=lb&&!lb.libres?t('attente'):t('demander');
+ document.querySelectorAll('#durees button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d==E.duree));
+ document.getElementById('b-motif').hidden=s!='ballon';document.getElementById('b-banderole').hidden=s!='avion';document.getElementById('v-banderole').hidden=s!='avion';
+ document.getElementById('b-c2').hidden=s=='ballon'&&E.motif=='uni';
+ document.getElementById('l-c1').textContent=s=='avion'?t('accent'):s=='dirigeable'?t('bandes'):t('c1');
+ document.getElementById('l-c2').textContent=s=='avion'?t('corps'):s=='dirigeable'?t('coque'):t('c2');
+ document.getElementById('prix').textContent=total()+' CHF';
+ document.getElementById('total-detail').textContent=t('detail')(E.duree,prix(s));
+ document.querySelectorAll('[data-prix]').forEach(b=>b.textContent=prix(b.dataset.prix)+' CHF');
+ if(refaire)['c1','c2','fond','encre'].forEach(k=>pastilles('p-'+k,k));
+ const c2=s=='ballon'&&E.motif=='uni'?E.c1:E.c2;
+ await dessiner('c-apercu',s,{c1:E.c1,c2,logo:E.logo||(s=='ballon'?EX.cimalu:s=='dirigeable'?EX.vallistra:null),panneau:s=='ballon'});
+ if(n!=enCours)return;
+ if(s=='avion')await dessiner('c-banderole','banderole',{c1:E.fond,c2:E.fond,banderole:true,fond:E.fond,encre:E.encre,logo:E.logo,message:E.message.trim()||EXEMPLE_MSG});
+ lien()}
+
+const prix=s=>PRIXR[E.region]?.[s]??PRIX[s];
+const total=()=>Math.round(prix(E.support)*E.duree*(1-REMISE[E.duree]));
+function lien(){
+ const s=E.support,lignes=[`${t('n-'+(s))}`,`${t('r-region')} : ${REGIONS[E.region]}`];
+ if(s=='ballon')lignes.push(`${t('r-motif')} : ${t('m-'+E.motif)}`);
+ lignes.push(`${document.getElementById('l-c1').textContent} : ${E.c1}`);
+ if(!(s=='ballon'&&E.motif=='uni'))lignes.push(`${document.getElementById('l-c2').textContent} : ${E.c2}`);
+ if(s=='avion'){lignes.push(`${t('l-fond')} : ${E.fond}`,`${t('l-encre')} : ${E.encre}`);if(!E.logo&&E.message.trim())lignes.push(`${t('r-message')} : ${E.message.trim()}`)}
+ lignes.push(`${t('r-duree')} : ${t('d'+E.duree)}`,`${total()} CHF (${t('detail')(E.duree,prix(s))})`);
+ const corps=t('corpsMail')+'\n'+lignes.join('\n')+'\n'+(E.logo?t('joindre'):t('joindre').split('\n').slice(2).join('\n'));
+ document.getElementById('demander').href=`mailto:work@fabdream.art?subject=${encodeURIComponent(t('sujet'))}&body=${encodeURIComponent(corps)}`}
+
+document.querySelectorAll('#supports button').forEach(b=>b.onclick=()=>{E.support=b.dataset.s;[E.c1,E.c2]=DEFAUTS[E.support];majour()});
+document.querySelectorAll('#regions button').forEach(b=>b.onclick=()=>{E.region=b.dataset.r;majour(false)});
+document.querySelectorAll('#motifs button').forEach(b=>b.onclick=()=>{E.motif=b.dataset.m;majour(false)});
+document.querySelectorAll('#durees button').forEach(b=>b.onclick=()=>{E.duree=+b.dataset.d;majour(false)});
+document.getElementById('message').oninput=e=>{E.message=e.target.value;majour(false)};
+document.getElementById('logo').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;const u=URL.createObjectURL(f);
+ try{E.logo=rogner(await img(u));E.nomLogo=f.name;document.getElementById('nom-logo').textContent=f.name;document.getElementById('retirer').hidden=false}catch(_){}
+ URL.revokeObjectURL(u);majour(false)};
+document.getElementById('retirer').onclick=()=>{E.logo=null;document.getElementById('logo').value='';document.getElementById('nom-logo').textContent=t('aucun');document.getElementById('retirer').hidden=true;majour(false)};
+
+// ---------- langue ----------
+async function langue(l){
+ L=l;document.documentElement.lang=l;document.getElementById('lien-cgv').href='conditions/#'+l;
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=T[l][e.dataset.t];if(v&&!(e.id=='nom-logo'&&E.logo))e.innerHTML=v});
+ document.querySelectorAll('[data-tp]').forEach(e=>e.placeholder=t(e.dataset.tp));
+ document.querySelectorAll('.langues button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l==l));
+ if(!Object.keys(VUES).length)return;
+ dessiner('c-ouverture','ouverture',{c1:'#3a2115',c2:'#f3ead9',logo:EX.cimalu,panneau:true});
+ dessiner('c-carte-ballon','ballon',{c1:DEFAUTS.ballon[0],c2:DEFAUTS.ballon[1],logo:EX.cimalu,panneau:true});
+ dessiner('c-carte-dirigeable','dirigeable',{c1:DEFAUTS.dirigeable[0],c2:DEFAUTS.dirigeable[1],logo:EX.vallistra});
+ dessiner('c-carte-avion','avion',{c1:DEFAUTS.avion[0],c2:DEFAUTS.avion[1]});
+ majour(false)}
+document.querySelectorAll('.langues button').forEach(b=>b.onclick=()=>{langue(b.dataset.l);history.replaceState(null,'','#'+b.dataset.l)});
+
+(async()=>{
+ VUES=await fetch('images/vues.json').then(r=>r.json());await exemples();
+ const h=location.hash.slice(1),n=(navigator.language||'en').slice(0,2);
+ ['c1','c2','fond','encre'].forEach(k=>pastilles('p-'+k,k));
+ await langue(T[h]?h:(T[n]?n:'en'))})();
+</script>
+</body></html>

@@ -52,13 +52,14 @@ figure{margin:0}figcaption{font-size:13px;color:var(--doux);margin-top:8px}
  <span>© 2026 Alpsky</span>
  <a href="confidentialite/" data-t="conf">Confidentialité</a>
  <a href="aide/" data-t="aide">Aide</a>
+ <a href="sponsors/" data-t="sponsors">Votre marque dans le jeu</a>
  <span data-t="donnees">Données : Office fédéral de topographie swisstopo, contributeurs d'OpenStreetMap</span>
 </div></footer>
 <script>
 const T={
-en:{titre:"Fly free over the real Switzerland",texte:"No roads, no limits. Fly over the Eiger, the Jungfrau and the Matterhorn, and discover Switzerland from above.",bientot:"Free, coming soon to",store:"the App Store for iPhone",conf:"Privacy",aide:"Help",legende:"Photo generated from Alpsky",donnees:"Data: Federal Office of Topography swisstopo, OpenStreetMap contributors"},
-it:{titre:"Vola libero sopra la vera Svizzera",texte:"Nessuna strada, nessun limite. Sorvola l'Eiger, la Jungfrau e il Cervino, e scopri la Svizzera dall'alto.",bientot:"Gratis, presto su",store:"l'App Store per iPhone",conf:"Privacy",aide:"Aiuto",legende:"Foto generata da Alpsky",donnees:"Dati: Ufficio federale di topografia swisstopo, contributori di OpenStreetMap"},
-de:{titre:"Flieg frei über die echte Schweiz",texte:"Keine Strasse, keine Grenze. Überfliege Eiger, Jungfrau und Matterhorn und entdecke die Schweiz von oben.",bientot:"Gratis, bald im",store:"App Store für iPhone",conf:"Datenschutz",aide:"Hilfe",legende:"Foto generiert aus Alpsky",donnees:"Daten: Bundesamt für Landestopografie swisstopo, OpenStreetMap-Mitwirkende"}};
+en:{titre:"Fly free over the real Switzerland",texte:"No roads, no limits. Fly over the Eiger, the Jungfrau and the Matterhorn, and discover Switzerland from above.",bientot:"Free, coming soon to",store:"the App Store for iPhone",conf:"Privacy",aide:"Help",sponsors:"Advertise in the game",legende:"Photo generated from Alpsky",donnees:"Data: Federal Office of Topography swisstopo, OpenStreetMap contributors"},
+it:{titre:"Vola libero sopra la vera Svizzera",texte:"Nessuna strada, nessun limite. Sorvola l'Eiger, la Jungfrau e il Cervino, e scopri la Svizzera dall'alto.",bientot:"Gratis, presto su",store:"l'App Store per iPhone",conf:"Privacy",aide:"Aiuto",sponsors:"Pubblicità nel gioco",legende:"Foto generata da Alpsky",donnees:"Dati: Ufficio federale di topografia swisstopo, contributori di OpenStreetMap"},
+de:{titre:"Flieg frei über die echte Schweiz",texte:"Keine Strasse, keine Grenze. Überfliege Eiger, Jungfrau und Matterhorn und entdecke die Schweiz von oben.",bientot:"Gratis, bald im",store:"App Store für iPhone",conf:"Datenschutz",aide:"Hilfe",sponsors:"Werbung im Spiel",legende:"Foto generiert aus Alpsky",donnees:"Daten: Bundesamt für Landestopografie swisstopo, OpenStreetMap-Mitwirkende"}};
 const FR={};document.querySelectorAll('[data-t]').forEach(e=>FR[e.dataset.t]=e.innerHTML);T.fr=FR;
 function langue(l){
  document.documentElement.lang=l;

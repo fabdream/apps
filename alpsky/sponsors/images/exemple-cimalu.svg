@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="1000" viewBox="0 0 1300 1000">
+ <g transform="translate(650 330)">
+  <circle r="250" fill="#3a2115"/>
+  <circle r="226" fill="none" stroke="#c9a14a" stroke-width="10"/>
+  <path d="M-185 95 L-70 -60 L-25 0 L40 -120 L185 95 Z" fill="#f6efe3"/>
+  <path d="M40 -120 L78 -55 L52 -40 L30 -70 L5 -45 Z M-70 -60 L-48 -30 L-62 -22 L-80 -40 Z" fill="#3a2115" opacity=".22"/>
+  <path d="M-185 95 Q0 40 185 95 L185 140 L-185 140 Z" fill="#c9a14a"/>
+  <circle cx="120" cy="-130" r="28" fill="#c9a14a"/>
+ </g>
+ <text x="650" y="800" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-style="italic" font-weight="700" font-size="210" fill="#3a2115">Cimalù</text>
+ <text x="650" y="920" text-anchor="middle" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" font-weight="700" font-size="62" letter-spacing="18" fill="#a8823a">CHOCOLAT D'ALTITUDE</text>
+</svg>
